@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Scholars Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #3b4252;
+            transition: background 0.5s ease;
+        }
+
+        /* Childish Background */
+        body.childish-theme {
+            background: linear-gradient(135deg, #ffef96 0%, #c1f8c2 50%, #aedff7 100%);
+        }
+
+        /* Header */
+        .header {
+            width: 100%;
+            max-width: 450px;
+            display: none; 
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border-top: 5px solid #5c7cfa;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-right-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-star { color: #fab005; font-weight: bold; }
+        .stat-streak { color: #fd7e14; font-weight: bold; }
+
+        .parent-settings-btn {
+            background: #f1f3f5;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* Containers */
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #343a40;
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+
+        .app-screen {
+            display: none;
+        }
+
+        .app-screen.active {
+            display: block;
+        }
+
+        .onboard-img {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .math-box {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 15px 0;
+            color: #495057;
+        }
+
+        .math-input, .text-input {
+            width: 80%;
+            padding: 12px;
+            font-size: 1.3rem;
+            text-align: center;
+            border: 2px solid #adb5bd;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            border: 2px solid #ced4da;
+            margin: 15px 0;
+            background: #f8f9fa;
+        }
+
+        .btn-primary {
+            background: #4dabf7;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 0 #339af0;
+            margin-top: 15px;
+            transition: transform 0.1s;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: none;
+            width: 100%;
+            max-width: 450px;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            background: white;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #868e96;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .tab-btn.active {
+            background: #e7f5ff;
+            color: #1971c2;
+        }
+
+        /* Panels */
+        .main-panel { display: none; }
+        .main-panel.active { display: block; }
+
+        /* Alphabet Grid */
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .alpha-btn {
+            background: #f1f3f5;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 12px 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #495057;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .alpha-btn:active {
+            background: #dbe4ff;
+            border-color: #748ffc;
+            transform: scale(0.95);
+        }
+
+        /* Units / Phonics Path */
+        .units-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+            text-align: left;
+        }
+        .unit-card {
+            background: #f1f3f5;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border-left: 4px solid #748ffc;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .unit-card.completed { border-left-color: #51cf66; background: #ebfbee; }
+
+        /* Avatars */
+        .avatar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .avatar-btn {
+            background: #fff;
+            border: 3px solid #dee2e6;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            font-size: 2rem;
+            cursor: pointer;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .avatar-btn.selected {
+            border-color: #51cf66;
+            background: #ebfbee;
+        }
+
+        /* Leaderboard & Friends */
+        .leaderboard, .friends-section {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+        .leaderboard ol { margin: 5px 0; padding-left: 20px; }
+        
+        .friend-add-area { display: flex; gap: 5px; margin-top: 5px; }
+        .friend-add-area input { flex-grow: 1; padding: 6px; border-radius: 8px; border: 1px solid #ced4da; }
+        .friend-add-area button { padding: 6px 12px; border-radius: 8px; background: #228be6; color: white; border: none; cursor: pointer; }
+
+        /* Parent Dash */
+        .parent-info-box {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #4dabf7;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        
+        .feedback-area textarea {
+            width: 100%;
+            height: 80px;
+            border-radius: 8px;
+            border: 2px solid #ced4da;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            background: #f1f3f5;
+            color: #495057;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #adb5bd;
+            border-top: 1px solid #dee2e6;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header" id="app-header">
+        <div class="brand"><span>🎓</span> Little Scholars</div>
+        <div class="top-right-group">
+            <span class="stat-streak">🔥 <span id="main-streak">1</span> Day</span>
+            <span class="stat-star">⭐ <span id="main-stars">120</span> pts</span>
+            <button class="parent-settings-btn" onclick="openParentGate()">⚙️</button>
+        </div>
+    </div>
+
+    <div class="nav-tabs" id="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('learn')">📚 Learn</button>
+        <button class="tab-btn" onclick="switchTab('alphabet')">🔤 Alphabet</button>
+        <button class="tab-btn" onclick="switchTab('social')">🏆 Social & Rank</button>
+    </div>
+
+    <div class="container app-screen active" id="onboard-1">
+        <div class="onboard-img">👋</div>
+        <h2>Welcome to Little Scholars!</h2>
+        <p>This app requires adult supervision.</p>
+        <button class="btn-primary" onclick="showScreen('onboard-2')">Bring your parent</button>
+    </div>
+
+    <div class="app-screen" id="onboard-2">
+        <div class="container">
+            <h2>Parent Verification</h2>
+            <div class="math-box" id="math-question-1">Solve the math problem:</div>
+            <input type="number" class="math-input" id="math-ans-1" placeholder="?">
+            <button class="btn-primary" onclick="verifyMathOnboard()">Verify & Continue</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="onboard-3">
+        <div class="container">
+            <h2>Child Details</h2>
+            <p>How old is your child?</p>
+            <select id="child-age">
+                </select>
+            <button class="btn-primary" onclick="showScreen('onboard-4')">Continue</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="onboard-4">
+        <div class="container">
+            <h2>Learning Path Setup</h2>
+            <p style="font-weight:700;">What do you want your child to take?</p>
+            <button class="btn-primary" style="background:#228be6;" onclick="completeOnboard('Short Vowels')">Short Vowels</button>
+            <button class="btn-primary" style="background:#7950f2;" onclick="completeOnboard('Long Vowels')">Long Vowels</button>
+            <button class="btn-primary" style="background:#12b886;" onclick="completeOnboard('Both')">Both</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="auth-choice">
+        <div class="container">
+            <h2>Account Setup</h2>
+            <button class="btn-primary" onclick="showScreen('sign-up')">Create Account for Child</button>
+            <button class="btn-primary" style="background: #845ef7;" onclick="showScreen('sign-in')">Sign In</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="sign-up">
+        <div class="container">
+            <h2>Create Child Account</h2>
+            <input type="text" class="text-input" id="reg-user" placeholder="Create Username"><br>
+            <input type="password" class="text-input" id="reg-pass" placeholder="Create Password"><br>
+            <button class="btn-primary" onclick="registerAccount()">Register Account</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="sign-in">
+        <div class="container">
+            <h2>Sign In</h2>
+            <input type="text" class="text-input" id="login-user" placeholder="Username"><br>
+            <input type="password" class="text-input" id="login-pass" placeholder="Password"><br>
+            <button class="btn-primary" onclick="loginAccount()">Sign In</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="profile-creation">
+        <div class="container">
+            <h2>Pick Your Avatar</h2>
+            <div class="avatar-grid">
+                <button class="avatar-btn" onclick="selectAvatar('🦁')">🦁</button>
+                <button class="avatar-btn" onclick="selectAvatar('🦊')">🦊</button>
+                <button class="avatar-btn" onclick="selectAvatar('🐼')">🐼</button>
+                <button class="avatar-btn" onclick="selectAvatar('🐸')">🐸</button>
+                <button class="avatar-btn" onclick="selectAvatar('🦄')">🦄</button>
+                <button class="avatar-btn" onclick="selectAvatar('🐧')">🐧</button>
+            </div>
+            <button class="btn-primary" onclick="saveProfile()">Save Profile & Start Learning</button>
+        </div>
+    </div>
+
+    <div class="container app-screen main-panel active" id="tab-learn">
+        <h2>Phonics Lessons & Units</h2>
+        <p style="font-size:0.95rem; color:#868e96;">Complete phonics units to earn points and level up!</p>
+        
+        <div class="units-list">
+            <div class="unit-card" id="unit-1" onclick="completeUnit(1)">
+                <div><strong>Unit 1: Basic Letter Sounds</strong><br><span style="font-size:0.85rem; color:#495057;">Learn initial soundboard</span></div>
+                <span id="u1-status">⭐ Start</span>
+            </div>
+            <div class="unit-card" id="unit-2" onclick="completeUnit(2)">
+                <div><strong>Unit 2: Short Vowels</strong><br><span style="font-size:0.85rem; color:#495057;">A, E, I, O, U blends</span></div>
+                <span id="u2-status">🔒 Locked</span>
+            </div>
+            <div class="unit-card" id="unit-3" onclick="completeUnit(3)">
+                <div><strong>Unit 3: Long Vowels</strong><br><span style="font-size:0.85rem; color:#495057;">Silent 'e' & vowel teams</span></div>
+                <span id="u3-status">🔒 Locked</span>
+            </div>
+            <div class="unit-card" id="unit-4" onclick="completeUnit(4)">
+                <div><strong>Unit 4: Consonant Blends</strong><br><span style="font-size:0.85rem; color:#495057;">st, bl, cr, sh, ch</span></div>
+                <span id="u4-status">🔒 Locked</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container app-screen main-panel" id="tab-alphabet">
+        <h2>Entire Alphabet Soundboard</h2>
+        <p style="font-size:0.9rem; color:#868e96;">Tap any letter to hear a female voice pronounce it</p>
+        <div class="alphabet-grid" id="alpha-grid"></div>
+    </div>
+
+    <div class="container app-screen main-panel" id="tab-social">
+        <h2>🏆 Leaderboard & Friends</h2>
+        
+        <div class="leaderboard">
+            <strong>🌍 Global Learning Leaderboard</strong>
+            <ol>
+                <li><span id="user-avatar-display"></span> <span id="user-name-display">You</span> (120 pts)</li>
+                <li>🐼 Panda (105 pts)</li>
+                <li>🦊 Fox (95 pts)</li>
+                <li>🦄 Sparkle (80 pts)</li>
+            </ol>
+        </div>
+
+        <div class="friends-section">
+            <strong>👥 Friends List</strong>
+            <div id="friends-list" style="margin: 5px 0 10px 0; font-style: italic; color: #868e96;">No friends added yet.</div>
+            <div class="friend-add-area">
+                <input type="text" id="friend-input" placeholder="Enter friend's username">
+                <button onclick="addFriend()">Add Friend</button>
+            </div>
+        </div>
+
+        <div class="feedback-area" style="margin-top:15px; background:#fff; padding:10px; border-radius:12px; border:1px solid #ced4da;">
+            <label><strong>💬 Send us your feedback!</strong></label>
+            <textarea id="child-feedback" placeholder="Type your thoughts here..."></textarea>
+            <button class="btn-primary" style="padding:8px; margin-top:5px; font-size:1rem;" onclick="submitFeedback()">Submit</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="parent-gate">
+        <div class="container">
+            <h2>🔒 Parent Area Access</h2>
+            <div class="math-box" id="math-question-2">Solve to unlock parent settings:</div>
+            <input type="number" class="math-input" id="math-ans-2" placeholder="?">
+            <button class="btn-primary" onclick="verifyParentGate()">Unlock</button>
+        </div>
+    </div>
+
+    <div class="app-screen" id="parent-dashboard">
+        <div class="container">
+            <h2>🔒 Parent Dashboard & Settings</h2>
+            
+            <div class="parent-info-box">
+                <strong>App Description:</strong><br>
+                Little Scholars Academy is an interactive phonics app designed to enhance reading, sound blending, and alphabet recognition for young learners.
+            </div>
+            
+            <div class="parent-info-box">
+                <strong>Child Progress & Friends:</strong><br>
+                • Current Streak: <span id="p-streak">1</span> Day<br>
+                • Friends added: <span id="p-friends-count">0</span>
+            </div>
+
+            <div class="parent-info-box">
+                <strong>Settings - Email Configuration:</strong><br>
+                <button class="btn-primary" style="background:#0ca678; margin-top:8px;" onclick="configureEmailSetting()">Enable Email Setting</button>
+                <div id="email-display-area" style="display:none; margin-top:10px; font-weight:bold; color:#2b8a3e;"></div>
+            </div>
+
+            <div class="parent-info-box feedback-area">
+                <strong>Institution Contact & Feedback:</strong>
+                <div id="parent-feedback-block" style="display:none;">
+                    <p style="margin: 5px 0; font-size:0.9rem;">Send a message to our institution:</p>
+                    <textarea id="parent-msg-box" placeholder="Type message to support..."></textarea>
+                    <button class="btn-primary" style="padding:8px; font-size:0.95rem;" onclick="sendParentFeedback()">Send Message</button>
+                </div>
+                <div id="feedback-locked-msg" style="font-weight:bold; color:#e03131;">
+                    ⚠️ Enable the "Email Setting" above to unlock the messaging area.
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9rem;">
+                    <strong>Child Feedback Log:</strong>
+                    <div id="feedback-log" style="font-style:italic; max-height:60px; overflow-y:auto; margin-top:5px;">No kid feedback submitted yet.</div>
+                </div>
+            </div>
+
+            <button class="back-btn" onclick="backToApp()">🔙 Back to Learning</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        Brought to you by Early Childhood Learning Institute
+    </div>
+
+    <script>
+        let correctMathAnswer1 = 0;
+        let correctMathAnswer2 = 0;
+        let selectedAvatar = '';
+        let currentUsername = '';
+        let friends = [];
+        let completedUnits = 0;
+
+        window.onload = () => {
+            const ageSelect = document.getElementById('child-age');
+            for(let i = 1; i <= 30; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.innerText = i;
+                ageSelect.appendChild(opt);
+            }
+
+            if (!localStorage.getItem('installed')) {
+                showScreen('onboard-1');
+            } else {
+                showScreen('auth-choice');
+            }
+        };
+
+        function generateMathProblem() {
+            const isMultiplication = Math.random() > 0.5;
+            let num1, num2, question, answer;
+
+            if (isMultiplication) {
+                num1 = Math.floor(Math.random() * 10) + 1;
+                num2 = Math.floor(Math.random() * 10) + 1;
+                question = `Solve: ${num1} × ${num2} = ?`;
+                answer = num1 * num2;
+            } else {
+                answer = Math.floor(Math.random() * 9) + 1;
+                num2 = Math.floor(Math.random() * 9) + 1;
+                num1 = answer * num2;
+                question = `Solve: ${num1} ÷ ${num2} = ?`;
+            }
+            return { question, answer };
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+            
+            if (screenId === 'onboard-2') {
+                const problem = generateMathProblem();
+                correctMathAnswer1 = problem.answer;
+                document.getElementById('math-question-1').innerText = problem.question;
+            } else if (screenId === 'main-app-screen') {
+                document.body.classList.add('childish-theme');
+            }
+
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function verifyMathOnboard() {
+            const ans = document.getElementById('math-ans-1').value;
+            if (parseInt(ans) === correctMathAnswer1) {
+                localStorage.setItem('installed', 'true');
+                showScreen('onboard-3');
+            } else {
+                alert("Incorrect answer. Please try again.");
+                document.getElementById('math-ans-1').value = '';
+            }
+        }
+
+        function completeOnboard(focusType) {
+            localStorage.setItem('child_age', document.getElementById('child-age').value);
+            localStorage.setItem('learning_focus', focusType);
+            showScreen('auth-choice');
+        }
+
+        function registerAccount() {
+            const user = document.getElementById('reg-user').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            if(!user || !pass) {
+                alert("Please fill all fields.");
+                return;
+            }
+            localStorage.setItem('child_user', user);
+            localStorage.setItem('child_pass', pass);
+            alert("Account Created! Please Sign In.");
+            showScreen('sign-in');
+        }
+
+        function loginAccount() {
+            const user = document.getElementById('login-user').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if(user === localStorage.getItem('child_user') && pass === localStorage.getItem('child_pass')) {
+                currentUsername = user;
+                showScreen('profile-creation');
+            } else {
+                alert("Invalid username or password.");
+            }
+        }
+
+        function selectAvatar(avatarChar) {
+            selectedAvatar = avatarChar;
+            document.querySelectorAll('.avatar-btn').forEach(btn => btn.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+        }
+
+        function saveProfile() {
+            if(!selectedAvatar) {
+                alert("Please pick an avatar!");
+                return;
+            }
+            localStorage.setItem('child_avatar', selectedAvatar);
+            
+            document.getElementById('user-avatar-display').innerText = selectedAvatar;
+            document.getElementById('user-name-display').innerText = currentUsername;
+
+            const alphaGrid = document.getElementById('alpha-grid');
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+            alphaGrid.innerHTML = '';
+            alphabet.forEach(letter => {
+                alphaGrid.innerHTML += `<button class="alpha-btn" onclick="speakFemale('${letter}')">${letter}</button>`;
+            });
+
+            document.getElementById('app-header').style.display = 'flex';
+            document.getElementById('nav-tabs').style.display = 'flex';
+            showScreen('main-app-screen');
+            switchTab('learn');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.main-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            if (tabName === 'learn') {
+                document.getElementById('tab-learn').classList.add('active');
+                event.currentTarget.classList.add('active');
+            } else if (tabName === 'alphabet') {
+                document.getElementById('tab-alphabet').classList.add('active');
+                event.currentTarget.classList.add('active');
+            } else if (tabName === 'social') {
+                document.getElementById('tab-social').classList.add('active');
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        function completeUnit(unitNum) {
+            if (unitNum > completedUnits + 1) {
+                alert("Previous unit must be completed first!");
+                return;
+            }
+            if (unitNum === completedUnits + 1) {
+                completedUnits = unitNum;
+                alert(`🎉 Unit ${unitNum} Completed! +20 points!`);
+                
+                const pts = parseInt(document.getElementById('main-stars').innerText) + 20;
+                document.getElementById('main-stars').innerText = pts;
+
+                document.getElementById(`u${unitNum}-status`).innerText = "✅ Done";
+                document.getElementById(`unit-${unitNum}`).classList.add('completed');
+                
+                // Unlock next unit
+                const nextUnit = unitNum + 1;
+                if (document.getElementById(`u${nextUnit}-status`)) {
+                    document.getElementById(`u${nextUnit}-status`).innerText = "⭐ Start Now";
+                }
+            }
+        }
+
+        function addFriend() {
+            const fName = document.getElementById('friend-input').value.trim();
+            if(!fName) return;
+            
+            friends.push(fName);
+            document.getElementById('friend-input').value = '';
+            updateFriendsUI();
+        }
+
+        function updateFriendsUI() {
+            const listContainer = document.getElementById('friends-list');
+            if(friends.length === 0) {
+                listContainer.innerText = "No friends added yet.";
+            } else {
+                listContainer.innerHTML = friends.map(f => `• ${f} 👋`).join("<br>");
+            }
+        }
+
+        function submitFeedback() {
+            const text = document.getElementById('child-feedback').value;
+            if(!text) return;
+            localStorage.setItem('child_feedback', text);
+            alert("🎉 Feedback submitted successfully! Thank you.");
+            document.getElementById('child-feedback').value = '';
+        }
+
+        function openParentGate() {
+            const problem = generateMathProblem();
+            correctMathAnswer2 = problem.answer;
+            document.getElementById('math-question-2').innerText = problem.question;
+            showScreen('parent-gate');
+        }
+
+        function verifyParentGate() {
+            const ans = document.getElementById('math-ans-2').value;
+            if (parseInt(ans) === correctMathAnswer2) {
+                showScreen('parent-dashboard');
+                document.getElementById('math-ans-2').value = '';
+                
+                document.getElementById('p-streak').innerText = localStorage.getItem('child_streak') || 1;
+                document.getElementById('p-friends-count').innerText = friends.length;
+                
+                const fb = localStorage.getItem('child_feedback');
+                if(fb) {
+                    document.getElementById('feedback-log').innerText = `"${fb}" - ${currentUsername}`;
+                }
+                
+                document.getElementById('email-display-area').style.display = 'none';
+                document.getElementById('parent-feedback-block').style.display = 'none';
+                document.getElementById('feedback-locked-msg').style.display = 'block';
+            } else {
+                alert("Incorrect math answer, access denied.");
+                document.getElementById('math-ans-2').value = '';
+            }
+        }
+
+        function configureEmailSetting() {
+            const emailArea = document.getElementById('email-display-area');
+            emailArea.style.display = 'block';
+            emailArea.innerText = "Institution Email: institutionoflearning0@gmail.com";
+            
+            document.getElementById('parent-feedback-block').style.display = 'block';
+            document.getElementById('feedback-locked-msg').style.display = 'none';
+        }
+
+        function sendParentFeedback() {
+            const msg = document.getElementById('parent-msg-box').value;
+            if(!msg) return;
+            alert("Message sent to institutionoflearning0@gmail.com!");
+            document.getElementById('parent-msg-box').value = '';
+        }
+
+        function backToApp() {
+            showScreen('main-app-screen');
+            switchTab('learn');
+        }
+
+        function speakFemale(text) {
+            const voices = window.speechSynthesis.getVoices();
+            const femaleVoice = voices.find(v => 
+                v.lang.startsWith('en') && (v.name.includes('Female') || v.name.includes('Zira') || v.name.includes('Victoria'))
+            );
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (femaleVoice) utterance.voice = femaleVoice;
+            utterance.rate = 0.85;
+            window.speechSynthesis.speak(utterance);
+        }
+    </script>
+</body>
+</html>
